@@ -9,7 +9,15 @@
 // // If the second attempt fails, reject with the error.
 
 async function doubleTry(fn) {
-
+    try {
+        return await fn();  
+    } catch (err) {
+        try {
+            return await fn(); 
+        } catch (err2) {
+            throw err2;  
+        }
+    }
 }
 
 module.exports = doubleTry;
