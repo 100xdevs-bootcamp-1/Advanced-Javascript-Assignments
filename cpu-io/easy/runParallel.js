@@ -9,6 +9,9 @@
 // If any of the asynchronous functions reject, the returned promise
 // should immediately reject with that error.
 
-async function runParallel(functions) {}
+async function runParallel(functions) {
+    const promises = functions.map(fn => fn());
+    return Promise.all(promises);
+}
 
 module.exports = runParallel;

@@ -11,6 +11,14 @@
 
 const fs = require("fs").promises;
 
-async function sumFileSizes(filePaths) {}
+async function sumFileSizes(filePaths) {
+    const stats = await Promise.all(
+        filePaths.map(async (path) => {
+            const stat = await fs.stat(path);
+            return stat.size;
+        })
+    );
+    return stats.reduce((sum, size) => sum + size, 0);
+}
 
 module.exports = sumFileSizes;

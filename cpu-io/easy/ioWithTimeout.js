@@ -7,6 +7,14 @@
 // If the I/O operation does not complete within the specified number
 // of milliseconds, the returned promise should reject with a "Timeout" error.
 
-async function ioWithTimeout(fn, ms) {}
+async function ioWithTimeout(fn, ms) {
+    const timeout = new Promise((_, reject) => {
+        setTimeout(() => reject("Timeout"), ms);
+    });
+    
+    const result = fn();
+    return Promise.race([result, timeout]);
+}
 
 module.exports = ioWithTimeout;
+

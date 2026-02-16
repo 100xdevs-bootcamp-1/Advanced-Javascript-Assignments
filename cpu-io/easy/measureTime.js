@@ -8,6 +8,21 @@
 // 2. The function should handle errors (if fn throws, you should still catch the time or rethrow)
 // 3. Use performance.now() or Date.now() for timing.
 
-async function measureTime(fn) {}
+async function measureTime(fn) {
+    const start = performance.now();
+    try {
+        await fn();
+        const end = performance.now();
+        return Math.round(end - start);
+    } catch (error) {
+        const end = performance.now();
+        const duration = Math.round(end - start);
+        // Rethrow original error after measuring time
+        throw Object.assign(new Error(`Execution failed after ${duration}ms`), { 
+            duration,
+            cause: error 
+        });
+    }
+}
 
 module.exports = measureTime;
